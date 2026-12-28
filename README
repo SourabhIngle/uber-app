@@ -1,0 +1,66 @@
+# Uber-App
+
+A personal backend project exploring microservices architecture for a ride-hailing platform. Built to practice service separation, inter-service communication, and containerized local development.
+
+---
+
+## 🏗️ Services Overview
+
+This repository contains three core microservices:
+
+* **`location-service`**: Handles real-time driver location updates and geospatial tracking.
+* **`matching-service`**: Matches incoming ride requests with nearby available drivers.
+* **`ride-service`**: Manages the end-to-end ride lifecycle, from booking to trip completion.
+
+---
+
+## 📁 Project Structure
+
+```text
+Uber-App/
+├── location-service/     # Driver location tracking service
+├── matching-service/     # Rider-driver matching service
+├── ride-service/         # Ride booking and lifecycle service
+├── docker-compose.yml    # Local infrastructure & container setup
+└── README.md             # Project documentation
+```
+
+---
+
+## 🚀 How to Run Locally
+
+### Prerequisites
+* Java 17+
+* Docker & Docker Compose
+* IntelliJ IDEA (or any Java IDE)
+
+### Steps
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com
+   cd uber-app
+   ```
+
+2. **Start Docker containers**
+   Spin up the required infrastructure (databases, message brokers, caching, etc.) defined in `docker-compose.yml`:
+   ```bash
+   docker-compose up -d
+   ```
+
+3. **Run the microservices**
+   Open the root `Uber-App` folder in your IDE and run the main application class for each service (`location-service`, `matching-service`, and `ride-service`).
+
+---
+
+## 🛠️ Tech Stack
+
+* **Language & Framework:** Java, Spring Boot
+* **Architecture:** Microservices
+* **DevOps / Tools:** Docker, Docker Compose, Git
+
+---
+
+## 📝 Future Improvements
+* [ ] Add API Gateway for centralized routing
+* [ ] Implement real-time WebSocket notifications for ride status
+* [ ] Add unit and integration tests for each service
