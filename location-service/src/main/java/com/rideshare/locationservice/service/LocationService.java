@@ -9,10 +9,8 @@ import org.springframework.data.geo.*;
 import org.springframework.data.geo.Point;
 import org.springframework.data.redis.connection.RedisGeoCommands;
 import org.springframework.data.redis.core.RedisTemplate;
-import org.springframework.data.redis.domain.geo.GeoLocation;
 import org.springframework.stereotype.Service;
 
-import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -67,7 +65,8 @@ public class LocationService {
                     redisTemplate.opsForGeo().radius(
                             DRIVER_GEO_KEY,
                             searchArea,
-                            org.springframework.data.redis.connection.RedisGeoCommands.GeoRadiusCommandArgs.newGeoRadiusArgs()
+                            org.springframework.data.redis.connection.RedisGeoCommands.GeoRadiusCommandArgs
+                                    .newGeoRadiusArgs()
                                     .includeCoordinates()
                                     .includeDistance()
                                     .sortAscending()
@@ -92,4 +91,12 @@ public class LocationService {
 
     }
 
+    /*Remove driver when they go offline
+      Map to redis ZREM command.
+     */
+    public void removeDriver(String driverId) {
+        log.info("Remove driver : {} ", driverId);
+        redisTemplate.opsForGeo().remove(DRIVER_GEO_KEY,driverId);
+
+    }
 }
